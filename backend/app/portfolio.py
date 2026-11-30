@@ -9,9 +9,40 @@ from .db import Database
 from .dto import quote_dto
 from .instruments import Instrument, Instruments
 from .ledger import Ledger, utcnow
-from .market.base import MarketData, MarketDataError, RawQuote
+from .market.base import MarketData, MarketDataError, RawQuote, SymbolInfo
 
-MAX_WATCHLIST = 20
+MAX_WATCHLIST = 50
+
+DEFAULT_WATCHLIST_SEEDS = [
+    ("RELIANCE.NS", "Reliance Industries Limited", "NSE", "INR"),
+    ("TCS.NS", "Tata Consultancy Services Limited", "NSE", "INR"),
+    ("HDFCBANK.NS", "HDFC Bank Limited", "NSE", "INR"),
+    ("ICICIBANK.NS", "ICICI Bank Limited", "NSE", "INR"),
+    ("INFY.NS", "Infosys Limited", "NSE", "INR"),
+    ("BHARTIARTL.NS", "Bharti Airtel Limited", "NSE", "INR"),
+    ("SBIN.NS", "State Bank of India", "NSE", "INR"),
+    ("ITC.NS", "ITC Limited", "NSE", "INR"),
+    ("HINDUNILVR.NS", "Hindustan Unilever Limited", "NSE", "INR"),
+    ("LT.NS", "Larsen & Toubro Limited", "NSE", "INR"),
+    ("TATAMOTORS.NS", "Tata Motors Limited", "NSE", "INR"),
+    ("SUNPHARMA.NS", "Sun Pharmaceutical Industries Limited", "NSE", "INR"),
+    ("MARUTI.NS", "Maruti Suzuki India Limited", "NSE", "INR"),
+    ("BAJFINANCE.NS", "Bajaj Finance Limited", "NSE", "INR"),
+    ("AXISBANK.NS", "Axis Bank Limited", "NSE", "INR"),
+    ("NTPC.NS", "NTPC Limited", "NSE", "INR"),
+    ("POWERGRID.NS", "Power Grid Corporation of India Limited", "NSE", "INR"),
+    ("TATASTEEL.NS", "Tata Steel Limited", "NSE", "INR"),
+    ("WIPRO.NS", "Wipro Limited", "NSE", "INR"),
+    ("ETERNAL.NS", "Zomato Limited", "NSE", "INR"),
+    ("ADANIENT.NS", "Adani Enterprises Limited", "NSE", "INR"),
+    ("ADANIPORTS.NS", "Adani Ports and Special Economic Zone Limited", "NSE", "INR"),
+    ("COALINDIA.NS", "Coal India Limited", "NSE", "INR"),
+    ("JSWSTEEL.NS", "JSW Steel Limited", "NSE", "INR"),
+    ("AAPL", "Apple Inc.", "NASDAQ", "USD"),
+    ("GOOGL", "Alphabet Inc.", "NASDAQ", "USD"),
+    ("MSFT", "Microsoft Corporation", "NASDAQ", "USD"),
+    ("TSLA", "Tesla Inc.", "NASDAQ", "USD"),
+]
 
 
 class Portfolio:
@@ -74,6 +105,14 @@ class Portfolio:
 
     def watchlist_instruments(self, user_id: str) -> list[Instrument]:
         rows = self.db.query("SELECT instrument_id FROM watchlist WHERE user_id = ? ORDER BY position", (user_id,))
+        if not rows:
+            for pos, (sym, name, exch, curr) in enumerate(DEFAULT_WATCHLIST_SEEDS):
+                inst = self.instruments.ensure(SymbolInfo(sym, name, exch, curr))
+                self.db.execute(
+                    "INSERT INTO watchlist (user_id, instrument_id, position, added_at) VALUES (?, ?, ?, ?)",
+                    (user_id, inst.conid, pos, utcnow().isoformat()),
+                )
+            rows = self.db.query("SELECT instrument_id FROM watchlist WHERE user_id = ? ORDER BY position", (user_id,))
         return [i for r in rows if (i := self.instruments.by_conid(r["instrument_id"]))]
 
     async def watchlist_quotes(self, user_id: str) -> list[dict]:

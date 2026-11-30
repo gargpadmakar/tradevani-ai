@@ -165,7 +165,7 @@
     <string name="watchlist_empty">Your watchlist is empty. Tap + to add a stock, or say \"add Tata Motors to my watchlist\".</string>
     <string name="watchlist_live">Live prices, refreshing every 5 seconds</string>
     <string name="watchlist_paused">Paused</string>
-    <string name="watchlist_full">Your watchlist is full (20 symbols).</string>
+    <string name="watchlist_full">Your watchlist is full (50 symbols).</string>
     <string name="add_to_watchlist">Add to watchlist</string>
     <string name="search_company">Search company or symbol</string>
     <string name="move_up">Move up</string>

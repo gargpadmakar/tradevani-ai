@@ -50,7 +50,7 @@ class Insights:
 
         out = {}
         for key in ("gainers", "losers"):
-            resolved = await asyncio.gather(*(resolve(r) for r in raw[key][:5]))
+            resolved = await asyncio.gather(*(resolve(r) for r in raw[key][:25]))
             out[key] = [r for r in resolved if r]
         self._movers = (_t.monotonic(), out)
         return out

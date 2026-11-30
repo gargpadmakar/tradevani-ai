@@ -826,7 +826,7 @@ class ToolBox:
         add = str(a.get("action")) == "add"
         if add:
             if not self.portfolio.watchlist_add(ctx.user_id, inst):
-                return {"error": "WATCHLIST_FULL", "message": "The watchlist already has 20 stocks."}
+                return {"error": "WATCHLIST_FULL", "message": "The watchlist already has 50 stocks."}
         else:
             self.portfolio.watchlist_remove(ctx.user_id, inst.conid)
         self.hub.emit(ctx.session_id, "watchlist", {"action": "add" if add else "remove", "instrument": inst.to_dto()})

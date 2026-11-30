@@ -320,7 +320,7 @@ def create_app(
         if not inst:
             raise ApiError(404, "INSTRUMENT_NOT_FOUND", "Unknown stock.")
         if not svc.portfolio.watchlist_add(user, inst):
-            raise ApiError(409, "WATCHLIST_FULL", "Your watchlist is full (20 stocks).")
+            raise ApiError(409, "WATCHLIST_FULL", "Your watchlist is full (50 stocks).")
         return {"ok": True}
 
     @app.delete("/watchlist/{conid}")

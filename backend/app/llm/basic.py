@@ -104,7 +104,9 @@ class BasicChat:
             return [_call("analyze_portfolio_health")]
         if re.search(r"\b(sentiment|mood|bullish|bearish)\b", low):
             return [_call("get_market_sentiment")]
-        if re.search(r"\b(portfolio|holdings?|positions?|own|have)\b", low) and not re.search(r"cash|balance", low):
+        if re.search(r"\b(gainers?|losers?|movers?|top stocks?|top shares?|market movers)\b", low):
+            return [_call("get_top_movers")]
+        if re.search(r"\b(portfolio|holdings?|positions?|own|have|mere share|mere shares|sare share|sare shares|share dikhao|shares dikhao|stocks dikhao)\b", low) and not re.search(r"cash|balance", low):
             return [_call("get_positions")]
         if re.search(r"\b(cash|balance|wallet|buying power|money|paisa)\b", low):
             return [_call("get_account_summary")]
@@ -179,6 +181,12 @@ class BasicChat:
             extra = f" Day range {res['day_range']}." if res.get("day_range") else ""
             closed = " The market is closed, so that's the last price." if not res.get("market_open") else ""
             return [_say(f"{res['name']} is at {res['spoken_price']}, {res['spoken_move']} today.{extra}{closed}")]
+        if name == "get_top_movers":
+            gainers = res.get("gainers", [])
+            losers = res.get("losers", [])
+            g_str = ", ".join(f"{g.get('name', g.get('symbol'))} up {g.get('changePct')}%" for g in gainers[:3])
+            l_str = ", ".join(f"{l.get('name', l.get('symbol'))} down {abs(l.get('changePct', 0))}%" for l in losers[:3])
+            return [_say(f"Top gainers today: {g_str}. Top losers: {l_str}.")]
         if name == "get_positions":
             if not res.get("top_positions"):
                 return [_say("You don't hold any stocks yet.")]
