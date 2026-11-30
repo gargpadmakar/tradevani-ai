@@ -228,7 +228,7 @@ private fun VoiceSessionUiState.shownAgentState(): AgentState = when {
     else -> agentState
 }
 
-private fun VoiceSessionUiState.mirasVoiceIsPlaying(): Boolean =
+private fun VoiceSessionUiState.aryasVoiceIsPlaying(): Boolean =
     if (agoraAudio) agentAudible else agentState == AgentState.SPEAKING
 
 private fun orbStateOf(state: VoiceSessionUiState): OrbState {
@@ -281,7 +281,7 @@ private fun Hero(state: VoiceSessionUiState, orb: OrbState, compact: Boolean, on
         state.connection is Connection.Error -> stringResource(R.string.orb_error)
         state.connection != Connection.Connected -> stringResource(R.string.connecting)
         agent == AgentState.AWAITING_CONFIRMATION -> stringResource(R.string.orb_awaiting)
-        state.textOnly && agent != AgentState.THINKING -> stringResource(R.string.orb_type_to_mira)
+        state.textOnly && agent != AgentState.THINKING -> stringResource(R.string.orb_type_to_arya)
         state.isPaused -> stringResource(R.string.orb_paused)
         state.isMuted -> stringResource(R.string.orb_muted)
         agent == AgentState.LISTENING -> stringResource(R.string.orb_listening)
@@ -412,7 +412,7 @@ private fun MessageItem(msg: ConversationMessage, state: VoiceSessionUiState, ac
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.Mic, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onPrimary) }
             if (paced) {
-                PacedText(text, msg.isFinal, state.mirasVoiceIsPlaying(), MaterialTheme.typography.titleMedium, Modifier.weight(1f))
+                PacedText(text, msg.isFinal, state.aryasVoiceIsPlaying(), MaterialTheme.typography.titleMedium, Modifier.weight(1f))
             } else {
                 Text(text, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             }

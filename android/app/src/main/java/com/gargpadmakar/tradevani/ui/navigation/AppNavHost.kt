@@ -255,7 +255,7 @@ private fun FloatingBottomNav(destination: NavDestination?, onTab: (Any) -> Unit
                 .clickable(onClick = onMic),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.Mic, contentDescription = stringResource(R.string.talk_to_mira), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(26.dp))
+            Icon(Icons.Filled.Mic, contentDescription = stringResource(R.string.talk_to_arya), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(26.dp))
         }
     }
 }

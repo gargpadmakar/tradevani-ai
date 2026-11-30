@@ -74,7 +74,7 @@
     <string name="today">आज</string>
     <string name="week52">52 सप्ताह की रेंज</string>
     <string name="total_pnl_in">कुल P&amp;L (%1$s)</string>
-    <string name="talk_to_mira">आर्या से बात करें</string>
+    <string name="talk_to_arya">आर्या से बात करें</string>
     <string name="balance_title">प्रैक्टिस बैलेंस</string>
     <string name="wallet_india">भारतीय शेयर</string>
     <string name="wallet_us">अमेरिकी शेयर</string>
@@ -102,7 +102,7 @@
 
     <!-- Session -->
     <string name="orb_idle">तैयार</string>
-    <string name="orb_type_to_mira">नीचे आर्या को टाइप करें</string>
+    <string name="orb_type_to_arya">नीचे आर्या को टाइप करें</string>
     <string name="pill_mic_off">माइक्रोफ़ोन बंद है · अनुमति के लिए टैप करें</string>
     <string name="pill_voice_unavailable">यहाँ वॉइस उपलब्ध नहीं है · टाइप करना चलेगा</string>
     <string name="orb_listening">सुन रही हूँ</string>

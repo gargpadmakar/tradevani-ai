@@ -74,7 +74,7 @@
     <string name="today">today</string>
     <string name="week52">52-week range</string>
     <string name="total_pnl_in">Total P&amp;L (%1$s)</string>
-    <string name="talk_to_mira">Talk to Arya</string>
+    <string name="talk_to_arya">Talk to Arya</string>
     <string name="balance_title">Practice balance</string>
     <string name="wallet_india">Indian stocks</string>
     <string name="wallet_us">US stocks</string>
@@ -107,7 +107,7 @@
 
     <!-- Session -->
     <string name="orb_idle">Idle</string>
-    <string name="orb_type_to_mira">Type to Arya below</string>
+    <string name="orb_type_to_arya">Type to Arya below</string>
     <string name="pill_mic_off">Microphone is off · tap to allow</string>
     <string name="pill_voice_unavailable">Voice isn\'t available here · typing works</string>
     <string name="orb_listening">Listening</string>

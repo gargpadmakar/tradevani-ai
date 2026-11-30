@@ -219,7 +219,7 @@ private fun VoiceCard(onTap: () -> Unit, onPick: (String) -> Unit) {
             size = 150.dp, onClick = onTap, tint = primary,
         )
         Text(
-            stringResource(R.string.talk_to_mira), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
+            stringResource(R.string.talk_to_arya), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 8.dp),
         )
         Text(

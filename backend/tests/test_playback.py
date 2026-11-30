@@ -71,7 +71,7 @@ async def test_replay_endpoint_says_the_last_answer_again():
     assert svc.agora.spoken == ["Reliance is up one percent today."]
 
 
-async def test_noise_that_cuts_mira_off_offers_resume_and_saying_continue_brings_it_back():
+async def test_noise_that_cuts_arya_off_offers_resume_and_saying_continue_brings_it_back():
     app, svc, client, chat, market = make([say("Reliance is up one percent today.")])
     h = await pair(client)
     s, secret = start_voice_session(svc, user_of(svc, h))
@@ -88,7 +88,7 @@ async def test_noise_that_cuts_mira_off_offers_resume_and_saying_continue_brings
     assert len(chat.calls) == 1
 
 
-async def test_saying_pause_silences_mira_and_a_real_question_ends_the_pause():
+async def test_saying_pause_silences_arya_and_a_real_question_ends_the_pause():
     app, svc, client, chat, market = make([say("First answer."), say("Second answer.")])
     h = await pair(client)
     s, secret = start_voice_session(svc, user_of(svc, h))
