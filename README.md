@@ -95,38 +95,67 @@ TradeVani AI employs a hybrid, multi-layer AI architecture designed for low-late
 
 ## System Architecture
 
+The TradeVani AI ecosystem is designed around an event-driven, voice-streaming pipeline paired with deterministic risk enforcement:
+
+```mermaid
+flowchart TD
+    subgraph Client["📱 Android Client (Kotlin & Jetpack Compose)"]
+        UI["Interactive UI & Material 3 Screens<br/>(Home, Portfolio, Orders, Watchlist)"]
+        Orb["Voice Orb Animation<br/>(Dynamic State Engine)"]
+        AudioRecord["Audio Stream Capture<br/>& Playback Engine"]
+        SecStore["Encrypted SharedPreferences<br/>& Biometric Prompt"]
+    end
+
+    subgraph VoiceGateway["🎙️ Voice & Conversational Pipeline"]
+        Agora["Agora Conversational AI Engine<br/>(Sub-second RTC Audio Streaming)"]
+        Sarvam["Sarvam AI Indic Models<br/>(Saaras STT & Bulbul TTS)"]
+        VAD["Voice Activity Detection & Barge-in<br/>(Real-time Interruption Engine)"]
+    end
+
+    subgraph LLMOrchestrator["🧠 Intelligence & Reasoning Layer"]
+        AryaAgent["Arya Financial Assistant<br/>(OpenAI GPT-4o / GPT-4o-mini)"]
+        ToolRegistry["Structured Function Registry<br/>(Tool Calling Engine)"]
+        PromptGuard["Financial Guardrails & Prompt Shield<br/>(Zero Parametric Price Guessing)"]
+    end
+
+    subgraph BackendAPI["⚡ Backend Infrastructure (FastAPI & Python 3.11)"]
+        REST["REST API & WebSockets<br/>(Auth, Quotes, Sessions, Events)"]
+        RiskEngine["Deterministic Risk Engine<br/>(Slippage, Limits, Double Confirmation)"]
+        PortAudit["Portfolio Health & Audit Engine<br/>(Concentration & Risk Scoring 0-100)"]
+    end
+
+    subgraph DataLedger["💾 Data & Execution Layer"]
+        MarketFeed["Live Market Ingestion<br/>(NSE, BSE, Yahoo Finance)"]
+        Postgres["Double-Entry Paper Ledger<br/>(SQLite / PostgreSQL Wallets)"]
+        Firebase["Firebase Auth & Cloud Messaging<br/>(User Management & Alerts)"]
+    end
+
+    %% Audio & Voice Flows
+    AudioRecord <-->|"Bidirectional Low-Latency Audio"| Agora
+    Agora <-->|"Speech-to-Text & Text-to-Speech"| Sarvam
+    Agora -->|"Transcribed Utterance"| VAD
+    VAD -->|"Live User Intent"| AryaAgent
+
+    %% LLM & Backend Tool Calls
+    AryaAgent --> PromptGuard
+    PromptGuard --> ToolRegistry
+    ToolRegistry <-->|"Execute Validated Tools"| REST
+
+    %% API & Data Flows
+    UI <-->|"HTTP / WebSocket Sync"| REST
+    REST -->|"Price Queries"| MarketFeed
+    REST -->|"Order Validation"| RiskEngine
+    RiskEngine -->|"Atomic Ledger Transaction"| Postgres
+    REST -->|"Diagnostic Checks"| PortAudit
+    REST <-->|"User Verification"| Firebase
 ```
-+--------------------------------------------------------+
-|             Android Client (Jetpack Compose)           |
-|    - Animated Interactive Voice Orb                    |
-|    - Real-Time Portfolio & Stock Charts (Material 3)   |
-+--------------------------+-----------------------------+
-                           | 
-          REST API & WS    |    Agora RTC Audio Stream
-          (Data & Cards)   |    (Sub-second Voice)
-                           v
-+--------------------------------------------------------+
-|             Agora Conversational AI Engine             |
-|    - Dynamic Turn-Taking & Endpointing                 |
-|    - Speech-to-Text & Text-to-Speech (Sarvam AI)       |
-+--------------------------+-----------------------------+
-                           | 
-                  OpenAI Chat Completion
-                  (Tool-Calling Stream)
-                           v
-+--------------------------------------------------------+
-|               TradeVani Gateway (FastAPI)              |
-|  +------------------+  +----------------------------+  |
-|  | Arya LLM Engine  |  | Deterministic Risk Engine  |  |
-|  +--------+---------+  +-------------+--------------+  |
-|           |                          |                 |
-|           v                          v                 |
-|  +------------------+  +----------------------------+  |
-|  | Live Market Feed |  | Postgres Paper Ledger      |  |
-|  | (NSE/BSE/Yahoo)  |  | (Wallets, Positions, P&L)  |  |
-|  +------------------+  +----------------------------+  |
-+--------------------------------------------------------+
-```
+
+### Architectural Highlights
+
+1. **Sub-second Voice Loop**: Audio flows over Agora RTC directly to Indic speech recognition models (Sarvam AI), cutting conversational turn latency to under 500ms.
+2. **Deterministic Risk Sandbox**: The LLM never touches financial balances directly. All trade actions generate structured preview tokens that require audible double confirmation and programmatic verification against the ledger.
+3. **Multi-Currency Double-Entry Ledger**: Independent practice accounts for both domestic (INR) and global (USD) markets with atomic transaction rollback.
+4. **Anti-Hallucination Barrier**: Strict system prompt constraints force the LLM to call live data feeds before uttering any price, P/E ratio, or percentage change.
 
 ---
 
