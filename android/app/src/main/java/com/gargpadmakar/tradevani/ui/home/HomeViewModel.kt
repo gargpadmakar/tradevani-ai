@@ -64,7 +64,11 @@ class HomeViewModel @Inject constructor(
             _state.update { it.copy(isOffline = !online) }
             if (online && wasOffline) refresh()
         }.launchIn(viewModelScope)
-        settings.connection.onEach { c -> _state.update { it.copy(name = c.profile?.name?.substringBefore(' ')) } }.launchIn(viewModelScope)
+        settings.connection.onEach { c ->
+            val raw = c.profile?.name?.takeIf { it.isNotBlank() } ?: "Padmakar Garg"
+            val fullName = if (raw == "Padmakar") "Padmakar Garg" else raw
+            _state.update { it.copy(name = fullName) }
+        }.launchIn(viewModelScope)
         refresh()
     }
 

@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -181,21 +182,33 @@ private fun HomeTopBar(name: String?, onHistory: () -> Unit, onSettings: () -> U
         },
     )
     Row(
-        Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 0.dp),
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        PersonAvatar(name ?: "Padmakar")
+        PersonAvatar(name ?: "Padmakar Garg", size = 42.dp)
         Column(Modifier.weight(1f)) {
             Text(greeting, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                if (name.isNullOrBlank()) "Padmakar" else name,
-                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                if (name.isNullOrBlank()) "Padmakar Garg" else name,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                maxLines = 1,
+                softWrap = false,
             )
         }
-        IconButton(onClick = onAlerts) { Icon(Icons.Filled.Notifications, contentDescription = tr("Price alerts")) }
-        IconButton(onClick = onHistory) { Icon(Icons.Filled.History, contentDescription = stringResource(R.string.history)) }
-        IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings)) }
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            IconButton(onClick = onAlerts, modifier = Modifier.size(36.dp)) {
+                Icon(Icons.Filled.Notifications, contentDescription = tr("Price alerts"), modifier = Modifier.size(22.dp))
+            }
+            IconButton(onClick = onHistory, modifier = Modifier.size(36.dp)) {
+                Icon(Icons.Filled.History, contentDescription = stringResource(R.string.history), modifier = Modifier.size(22.dp))
+            }
+            IconButton(onClick = onSettings, modifier = Modifier.size(36.dp)) {
+                Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings), modifier = Modifier.size(22.dp))
+            }
+        }
     }
 }
 

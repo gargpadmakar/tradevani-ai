@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -232,10 +233,16 @@ fun AppNavHost(
  * opens a fresh voice session — the one control that is the same from anywhere in the app. */
 @Composable
 private fun FloatingBottomNav(destination: NavDestination?, onTab: (Any) -> Unit, onMic: () -> Unit) {
-    val barHeight = 68.dp
-    val fabSize = 56.dp
-    val poke = 26.dp // how far the mic button rises above the pill
-    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).height(barHeight + poke)) {
+    val barHeight = 64.dp
+    val fabSize = 54.dp
+    val poke = 24.dp // how far the mic button rises above the pill
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .height(barHeight + poke)
+    ) {
         Surface(
             modifier = Modifier.fillMaxWidth().height(barHeight).align(Alignment.BottomCenter),
             shape = RoundedCornerShape(26.dp),
@@ -265,11 +272,14 @@ private fun NavItem(tab: Tab, destination: NavDestination?, onClick: (Any) -> Un
     val selected = destination?.hierarchy?.any { it.hasRoute(tab.type) } == true
     val color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
     androidx.compose.foundation.layout.Column(
-        Modifier.width(62.dp).clickable(onClick = { onClick(tab.route) }),
+        Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = { onClick(tab.route) })
+            .padding(horizontal = 6.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Icon(tab.icon, contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
+        Icon(tab.icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         Text(
             stringResource(tab.label), style = MaterialTheme.typography.labelSmall,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = color, maxLines = 1,

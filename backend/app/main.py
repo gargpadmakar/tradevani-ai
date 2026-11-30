@@ -144,7 +144,7 @@ def create_app(
         if len(recent) >= settings.max_registrations_per_hour:
             raise ApiError(429, "RATE_LIMITED", "Too many new accounts from this network. Try again later.")
         registrations[ip] = [*recent, now]
-        user_id = svc.ledger.create_user("Padmakar", None, None, None)
+        user_id = svc.ledger.create_user("Padmakar Garg", None, None, None)
         return {"token": issue_token(user_id), "newAccount": True, "profile": svc.ledger.profile(user_id)}
 
     @app.get("/me")
