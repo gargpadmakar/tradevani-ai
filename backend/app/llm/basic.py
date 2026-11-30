@@ -26,12 +26,12 @@ _NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)")
 _STOPWORDS = re.compile(
     r"\b(buy|sell|kharid\w*|bech\w*|purchase|shares?|stocks?|of|the|my|to|from|for|at|worth|rupees?|rs|dollars?|"
     r"add|remove|delete|watchlist|watch|list|price|quote|how|is|doing|what|whats|about|me|tell|show|please|a|an|in|"
-    r"ka|ki|ke|kya|hai|haal|aaj|today|market|limit|all|half|my|and|on|nse|bse|"
+    r"ka|ki|ke|kya|hai|haal|aaj|today|market|limit|all|half|my|and|on|"
     r"confirm\w*|yes|yeah|haan|ok|okay|now|it|place|go|ahead|do|kar|karo|sab|saare|"
     # Common ways a request is phrased ("I want to look at...", "can you check...") that carry no company
     # meaning themselves; left in, these words got swept up into the extracted "company" and broke the search.
     r"i|we|you|your|want\w*|would|like|can|could|get|check|checking|know|need|see|looking|look|up|"
-    r"are|does|did|will|which|good|bad|give|any|some|these|those|there|"
+    r"are|does|did|will|which|good|bad|give|any|some|these|those|there|chal|raha|rahi|rahe|kaisa|kaisi|"
     # Interjections/barge-in words: said on their own or ahead of a correction ("hey Figma", "no no no stop
     # Figma"), these carry no company meaning and previously got swept into the extracted "company" text,
     # making a perfectly fine correction fail to resolve.
@@ -113,7 +113,9 @@ class BasicChat:
         if re.search(r"\b(open orders?|my orders?|pending|orders?)\b", low):
             return [_call("get_orders", status="open")]
         if re.search(r"market (open|status)|is the market", low):
-            return [_call("get_market_status", exchange="NASDAQ" if re.search(r"nasdaq|nyse|us\b", low) else "NSE")]
+            return [_call("get_market_status", exchange="NASDAQ" if re.search(r"nasdaq|nyse|us\b", low) else ("BSE" if "bse" in low else "NSE"))]
+        if re.search(r"\b(briefing|morning briefing|market wrap|wrap)\b", low):
+            return [_call("get_market_briefing")]
         if "watchlist" in low and not re.search(r"\b(add|remove|delete)\b", low):
             return [_call("get_watchlist")]
         if re.search(r"what (is|are)|explain|kya hota|matlab", low) and not _company(text):

@@ -32,6 +32,9 @@ ALIASES: dict[str, str] = {
     # Zomato renamed itself to Eternal Limited; the old ZOMATO.NS ticker is gone, but people still say "Zomato".
     "zomato": "ETERNAL.NS", "eternal": "ETERNAL.NS", "paytm": "PAYTM.NS", "nykaa": "NYKAA.NS",
     "mrf": "MRF.NS", "yes bank": "YESBANK.NS", "vodafone idea": "IDEA.NS", "jio financial": "JIOFIN.NS",
+    # Benchmark Indices & Exchanges
+    "bse": "^BSESN", "bse limited": "BSE.NS", "bombay stock exchange": "^BSESN", "sensex": "^BSESN",
+    "nifty": "^NSEI", "nifty 50": "^NSEI", "nse": "^NSEI", "national stock exchange": "^NSEI",
     # US
     "apple": "AAPL", "aapl": "AAPL", "microsoft": "MSFT", "msft": "MSFT",
     "google": "GOOGL", "alphabet": "GOOGL", "amazon": "AMZN", "meta": "META", "facebook": "META",
