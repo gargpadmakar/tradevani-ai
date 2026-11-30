@@ -1,4 +1,4 @@
-﻿package com.gargpadmakar.tradevani.ui.home
+package com.gargpadmakar.tradevani.ui.home
 
 import androidx.compose.foundation.Canvas
 import com.gargpadmakar.tradevani.core.i18n.tr
@@ -24,6 +24,10 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -99,8 +103,14 @@ private fun IndexTileCard(tile: IndexTile) {
 fun IndexTiles(market: MarketOverview?) {
     val tiles = market?.indices.orEmpty()
     if (tiles.isEmpty()) return
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
     Box {
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 28.dp)) {
+        LazyRow(
+            state = listState,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(end = 28.dp),
+        ) {
             items(tiles, key = { it.symbol }) { IndexTileCard(it) }
         }
         if (tiles.size > 1) {
@@ -108,15 +118,21 @@ fun IndexTiles(market: MarketOverview?) {
                 Modifier.align(Alignment.CenterEnd).width(36.dp).fillMaxHeight()
                     .background(Brush.horizontalGradient(listOf(Color.Transparent, MaterialTheme.colorScheme.background))),
             )
-            // An unmissable "there's more" cue, not just a fade: a chevron badge sitting on the row's edge.
+            // An interactive chevron badge sitting on the row's edge that scrolls forward on tap.
             Box(
-                Modifier.align(Alignment.CenterEnd).offset(x = 6.dp).size(26.dp).clip(CircleShape)
+                Modifier.align(Alignment.CenterEnd).offset(x = 6.dp).size(28.dp).clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), CircleShape),
+                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), CircleShape)
+                    .clickable {
+                        scope.launch {
+                            val nextIndex = (listState.firstVisibleItemIndex + 1).coerceAtMost(tiles.size - 1)
+                            listState.animateScrollToItem(nextIndex)
+                        }
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null,
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Scroll markets",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp),
                 )
             }

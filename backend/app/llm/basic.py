@@ -26,7 +26,7 @@ _NUM = re.compile(r"(\d[\d,]*(?:\.\d+)?)")
 _STOPWORDS = re.compile(
     r"\b(buy|sell|kharid\w*|bech\w*|purchase|shares?|stocks?|of|the|my|to|from|for|at|worth|rupees?|rs|dollars?|"
     r"add|remove|delete|watchlist|watch|list|price|quote|how|is|doing|what|whats|about|me|tell|show|please|a|an|in|"
-    r"ka|ki|ke|kya|hai|haal|aaj|today|market|limit|all|half|my|and|on|"
+    r"ka|ki|ke|kya|hai|haal|aaj|today|market|limit|all|half|my|and|on|bare|mein|batao|bataiye|bata|tell|"
     r"confirm\w*|yes|yeah|haan|ok|okay|now|it|place|go|ahead|do|kar|karo|sab|saare|"
     # Common ways a request is phrased ("I want to look at...", "can you check...") that carry no company
     # meaning themselves; left in, these words got swept up into the extracted "company" and broke the search.

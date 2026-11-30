@@ -1,4 +1,4 @@
-﻿"""Spoken names to provider symbols. Speech recognition mangles company names, so common ones are pinned
+"""Spoken names to provider symbols. Speech recognition mangles company names, so common ones are pinned
 here (including how they tend to come out of Hindi/Hinglish ASR); anything else goes to search."""
 from __future__ import annotations
 
@@ -33,8 +33,9 @@ ALIASES: dict[str, str] = {
     "zomato": "ETERNAL.NS", "eternal": "ETERNAL.NS", "paytm": "PAYTM.NS", "nykaa": "NYKAA.NS",
     "mrf": "MRF.NS", "yes bank": "YESBANK.NS", "vodafone idea": "IDEA.NS", "jio financial": "JIOFIN.NS",
     # Benchmark Indices & Exchanges
-    "bse": "^BSESN", "bse limited": "BSE.NS", "bombay stock exchange": "^BSESN", "sensex": "^BSESN",
-    "nifty": "^NSEI", "nifty 50": "^NSEI", "nse": "^NSEI", "national stock exchange": "^NSEI",
+    "bse": "^BSESN", "bsc": "^BSESN", "b.s.e": "^BSESN", "b s e": "^BSESN",
+    "bse limited": "BSE.NS", "bombay stock exchange": "^BSESN", "sensex": "^BSESN",
+    "nifty": "^NSEI", "nifty 50": "^NSEI", "nse": "^NSEI", "n.s.e": "^NSEI", "n s e": "^NSEI", "national stock exchange": "^NSEI",
     # US
     "apple": "AAPL", "aapl": "AAPL", "microsoft": "MSFT", "msft": "MSFT",
     "google": "GOOGL", "alphabet": "GOOGL", "amazon": "AMZN", "meta": "META", "facebook": "META",
@@ -56,7 +57,17 @@ def resolve_alias(text: str) -> str | None:
     if key in ALIASES:
         return ALIASES[key]
     raw = text.lower().strip()
-    return ALIASES.get(raw)
+    if raw in ALIASES:
+        return ALIASES[raw]
+    # Handle repeated spoken tokens from ASR (e.g., "bse bse" or "bsc bsc")
+    words = raw.split()
+    if len(words) > 1 and len(set(words)) == 1 and words[0] in ALIASES:
+        return ALIASES[words[0]]
+    # Check if any single token is an exact exchange alias when text is short
+    for w in words:
+        if w in {"bse", "bsc", "sensex", "nifty", "nse"}:
+            return ALIASES[w]
+    return None
 
 
 # Spoken sector name -> (Yahoo index symbol, spoken display name). NSE's own sectoral indices — real, tradable
