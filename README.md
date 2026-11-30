@@ -7,13 +7,64 @@ Autonomous Voice-First Stock Trading and Financial Intelligence Platform
 
 ---
 
-## Overview
+## 📌 What is TradeVani AI? (App Kis Liye Hai?)
 
-Capital market applications have traditionally been cluttered with dense charts, opaque financial jargon, and multi-layered menus built exclusively for seasoned traders. For millions of retail investors in India and worldwide, speaking about finance out loud in their native tongue comes naturally, yet traditional brokerages force them into silent, complex interfaces.
+Capital market applications in India and worldwide have traditionally been built for seasoned traders with complex multi-tab interfaces, dense candlesticks, and hard-to-understand financial jargon. For millions of retail investors and aspiring traders, asking questions in spoken words—especially in **Hindi, English, or conversational Hinglish**—comes naturally, yet standard brokerages force them into silent menus.
 
-TradeVani AI re-engineers financial interaction from first principles: voice is the primary user interface.
+**TradeVani AI** changes this completely: **Voice is the primary interface.**
+- **Zero-Risk Practice Trading**: Every user gets **₹10,00,000 + $10,000** in live paper trading wallets to learn stock trading with real market prices.
+- **Conversational Trading**: Users simply speak to the app—whether checking stock prices, assessing portfolio risk, or asking for market sentiment.
+- **Fail-Safe Orders**: Orders are never placed accidentally. The AI speaks the order details back and requires code-level double confirmation before placement.
 
-Powered by Arya, an intelligent multilingual voice assistant, users can hold natural, real-time spoken conversations in Hindi, English, or conversational Hinglish. Arya delivers live data-grounded market quotes, monitors portfolio diversification, evaluates market sentiment, and executes risk-governed practice trades without navigating menus or decoding technical charts.
+---
+
+## 🧠 Which LLMs & AI Models are Used? (Kaun Sa LLM Use Ho Raha Hai?)
+
+TradeVani AI employs a hybrid, multi-layer AI architecture designed for low-latency voice interaction, accurate market calculations, and zero hallucinations:
+
+| Layer | Model / Technology | Role & Purpose |
+| :--- | :--- | :--- |
+| **Primary Reasoning & Voice LLM** | **OpenAI GPT-4o / GPT-4o-mini** | Powers the core conversational intelligence of **Arya**. Performs intent recognition, structured tool calling (function calling), financial reasoning, and multi-turn dialogue. |
+| **Indic Speech Intelligence** | **Sarvam AI (Saaras / Bulbul)** | High-accuracy Speech-to-Text (STT) and Text-to-Speech (TTS) engineered specifically for Indian accents, Hindi dialects, and fluid code-switching (Hinglish). |
+| **Sub-Second Voice Streaming** | **Agora Conversational AI Engine (RTC)** | Real-time audio streaming, dynamic voice turn-taking, interruption detection (barge-in), and sub-500ms voice round-trip latency. |
+| **Offline / Fast Voice Mode** | **Android Text-to-Speech & SpeechRecognizer** | Instant device-native fallback when offline or in fast local speech mode. |
+| **Deterministic Risk Guardrails** | **Python / SQLite & PostgreSQL Ledger** | Independent mathematical guardrails that verify prices, compute portfolio diversification scores, and enforce circuit limits—preventing LLM numerical hallucinations. |
+
+> **Key Rule**: The LLM is strictly prohibited from guessing or hallucinating stock prices. Whenever a user asks for a price or fundamental data, the LLM deterministically calls real-time market tools (`get_stock_quote`, `get_market_overview`, `get_ipo_data`).
+
+---
+
+## 🚀 How to Use the App? (Kaise Use Karenge?)
+
+### 1. Launch & Sign In
+- Open TradeVani AI on your Android device.
+- Choose your preferred language: **Hindi** (हिन्दी) or **English**.
+- Tap **Continue with Google** to sign in securely with your Google account. (Debug builds also support instant Guest Mode).
+
+### 2. Talk with Arya (The Voice AI Orb)
+- Tap the **Floating Mic Button** in the bottom bar or the **Voice Orb** in the session screen.
+- Start speaking naturally:
+  - **Checking Stock Prices**:
+    - *"Reliance ka bhav kya chal raha hai?"*
+    - *"What is Tata Motors' current price and today's gain?"*
+  - **Market Mood & Indices**:
+    - *"Market sentiment kaisa hai aaj?"*
+    - *"Show me top gainers in the banking sector."*
+  - **Portfolio Health Audit**:
+    - *"Mera portfolio health check karo."* (Arya calculates single-stock concentration, cash reserve, and gives an audit score out of 100).
+  - **Placing a Practice Trade**:
+    - *"Buy 10 shares of Infosys at market price."*
+    - Arya will speak back: *"Buying 10 shares of Infosys for approximately ₹18,500. Do you want to confirm?"*
+    - Confirm on screen or by voice to execute safely on your paper wallet.
+  - **IPOs & Watchlist**:
+    - *"Kaunse IPOs open hain abhi?"*
+    - *"Add ICICI Bank to my watchlist."*
+
+### 3. Track Portfolio & Research Stocks
+- **Home Tab**: View live Nifty 50 / Sensex indices, top market movers, and open IPOs.
+- **Portfolio Tab**: Track your multi-currency P&L (INR & USD wallets), active holdings, and asset allocation breakdown.
+- **Orders Tab**: View your open, filled, and cancelled practice orders with exact timestamps.
+- **Watchlist Tab**: Keep an eye on your favorite stocks with real-time price updates.
 
 ---
 
