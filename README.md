@@ -264,7 +264,8 @@ Designed and maintained by:
 
 Padmakar Garg  
 GitHub: [@gargpadmakar](https://github.com/gargpadmakar)  
-Email: techboostpg@gmail.com
+Website: [gargpadmakar.github.io](https://gargpadmakar.github.io/)  
+Blog: [gargpadmakar.github.io/blog](https://gargpadmakar.github.io/blog/)
 
 ---
 
