@@ -1,4 +1,4 @@
-﻿package com.gargpadmakar.tradevani.ui.home
+package com.gargpadmakar.tradevani.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

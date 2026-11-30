@@ -27,3 +27,7 @@ android/captures/
 
 tradevani.db
 *.db
+
+*serviceAccountKey*.json
+*firebase_service_account*.json
+android_*.png

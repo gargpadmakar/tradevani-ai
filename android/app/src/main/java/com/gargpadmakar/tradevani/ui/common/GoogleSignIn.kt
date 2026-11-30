@@ -1,4 +1,4 @@
-﻿package com.gargpadmakar.tradevani.ui.common
+package com.gargpadmakar.tradevani.ui.common
 
 import android.app.Activity
 import androidx.credentials.CredentialManager
@@ -7,6 +7,7 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.gargpadmakar.tradevani.BuildConfig
 import timber.log.Timber
@@ -24,16 +25,27 @@ object GoogleSignIn {
         val webClientId = BuildConfig.GOOGLE_WEB_CLIENT_ID
         if (webClientId.isBlank()) return Result.failure(GoogleSignInFailure.NotConfigured)
         return try {
-            val option = GetGoogleIdOption.Builder()
+            val googleIdOption = GetGoogleIdOption.Builder()
                 .setFilterByAuthorizedAccounts(false)
                 .setServerClientId(webClientId)
+                .setAutoSelectEnabled(false)
                 .build()
-            val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+            val signInWithGoogleOption = GetSignInWithGoogleOption.Builder(webClientId)
+                .build()
+            val request = GetCredentialRequest.Builder()
+                .addCredentialOption(googleIdOption)
+                .addCredentialOption(signInWithGoogleOption)
+                .build()
             val credential = CredentialManager.create(activity).getCredential(activity, request).credential
-            if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                Result.success(GoogleIdTokenCredential.createFrom(credential.data).idToken)
+            if (credential is CustomCredential) {
+                try {
+                    val idToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
+                    Result.success(idToken)
+                } catch (e: Exception) {
+                    Result.failure(GoogleSignInFailure.Failed("Credential extraction failed: ${e.message}"))
+                }
             } else {
-                Result.failure(GoogleSignInFailure.Failed("Unexpected credential type"))
+                Result.failure(GoogleSignInFailure.Failed("Unexpected credential type: ${credential::class.java.simpleName}"))
             }
         } catch (e: GetCredentialCancellationException) {
             Result.failure(GoogleSignInFailure.Cancelled)

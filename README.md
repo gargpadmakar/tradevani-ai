@@ -1,6 +1,10 @@
 # TradeVani AI
 Autonomous Voice-First Stock Trading and Financial Intelligence Platform
 
+<p align="center">
+  <img src="docs/screenshots/tradevani_showcase.png" alt="TradeVani AI App Showcase" width="100%">
+</p>
+
 ---
 
 ## Overview

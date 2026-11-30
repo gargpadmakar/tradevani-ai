@@ -1,4 +1,4 @@
-﻿"""Runtime configuration, read from environment variables (or a .env file)."""
+"""Runtime configuration, read from environment variables (or a .env file)."""
 from __future__ import annotations
 
 import json
@@ -18,6 +18,14 @@ def _env(name: str, default: str = "") -> str:
 
 def _json_env(name: str) -> dict | None:
     raw = _env(name)
+    if not raw and name == "FIREBASE_SERVICE_ACCOUNT_JSON":
+        for candidate in ("serviceAccountKey.json", "firebase_service_account.json", "backend/serviceAccountKey.json", "backend/firebase_service_account.json"):
+            if os.path.exists(candidate):
+                try:
+                    with open(candidate, "r", encoding="utf-8") as f:
+                        return json.load(f)
+                except Exception:
+                    pass
     return json.loads(raw) if raw else None
 
 
