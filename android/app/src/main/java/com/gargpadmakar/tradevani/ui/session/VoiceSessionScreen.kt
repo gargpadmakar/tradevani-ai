@@ -1,4 +1,4 @@
-﻿package com.gargpadmakar.tradevani.ui.session
+package com.gargpadmakar.tradevani.ui.session
 
 import com.gargpadmakar.tradevani.core.designsystem.ButtonShape
 import android.content.Intent

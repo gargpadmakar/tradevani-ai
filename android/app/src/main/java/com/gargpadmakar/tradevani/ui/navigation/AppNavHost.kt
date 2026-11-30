@@ -1,4 +1,4 @@
-﻿package com.gargpadmakar.tradevani.ui.navigation
+package com.gargpadmakar.tradevani.ui.navigation
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts

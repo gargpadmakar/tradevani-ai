@@ -1,4 +1,4 @@
-﻿"""Pause, resume and 'say it again' after Arya is cut off."""
+"""Pause, resume and 'say it again' after Arya is cut off."""
 from __future__ import annotations
 
 

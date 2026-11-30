@@ -24,3 +24,6 @@ android/**/build/
 android/captures/
 *.jks
 *.keystore
+
+tradevani.db
+*.db
