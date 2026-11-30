@@ -7,7 +7,7 @@ Autonomous Voice-First Stock Trading and Financial Intelligence Platform
 
 ---
 
-## 📌 What is TradeVani AI? (App Kis Liye Hai?)
+## What is TradeVani AI? (Platform Overview)
 
 Capital market applications in India and worldwide have traditionally been built for seasoned traders with complex multi-tab interfaces, dense candlesticks, and hard-to-understand financial jargon. For millions of retail investors and aspiring traders, asking questions in spoken words—especially in **Hindi, English, or conversational Hinglish**—comes naturally, yet standard brokerages force them into silent menus.
 
@@ -18,7 +18,7 @@ Capital market applications in India and worldwide have traditionally been built
 
 ---
 
-## 🧠 Which LLMs & AI Models are Used? (Kaun Sa LLM Use Ho Raha Hai?)
+## Which LLMs & AI Models are Used?
 
 TradeVani AI employs a hybrid, multi-layer AI architecture designed for low-latency voice interaction, accurate market calculations, and zero hallucinations:
 
@@ -34,7 +34,7 @@ TradeVani AI employs a hybrid, multi-layer AI architecture designed for low-late
 
 ---
 
-## 🚀 How to Use the App? (Kaise Use Karenge?)
+## How to Use the App?
 
 ### 1. Launch & Sign In
 - Open TradeVani AI on your Android device.
@@ -99,32 +99,32 @@ The TradeVani AI ecosystem is designed around an event-driven, voice-streaming p
 
 ```mermaid
 flowchart TD
-    subgraph Client["📱 Android Client (Kotlin & Jetpack Compose)"]
+    subgraph Client["Android Client (Kotlin & Jetpack Compose)"]
         UI["Interactive UI & Material 3 Screens<br/>(Home, Portfolio, Orders, Watchlist)"]
         Orb["Voice Orb Animation<br/>(Dynamic State Engine)"]
         AudioRecord["Audio Stream Capture<br/>& Playback Engine"]
         SecStore["Encrypted SharedPreferences<br/>& Biometric Prompt"]
     end
 
-    subgraph VoiceGateway["🎙️ Voice & Conversational Pipeline"]
+    subgraph VoiceGateway["Voice & Conversational Pipeline"]
         Agora["Agora Conversational AI Engine<br/>(Sub-second RTC Audio Streaming)"]
         Sarvam["Sarvam AI Indic Models<br/>(Saaras STT & Bulbul TTS)"]
         VAD["Voice Activity Detection & Barge-in<br/>(Real-time Interruption Engine)"]
     end
 
-    subgraph LLMOrchestrator["🧠 Intelligence & Reasoning Layer"]
+    subgraph LLMOrchestrator["Intelligence & Reasoning Layer"]
         AryaAgent["Arya Financial Assistant<br/>(OpenAI GPT-4o / GPT-4o-mini)"]
         ToolRegistry["Structured Function Registry<br/>(Tool Calling Engine)"]
         PromptGuard["Financial Guardrails & Prompt Shield<br/>(Zero Parametric Price Guessing)"]
     end
 
-    subgraph BackendAPI["⚡ Backend Infrastructure (FastAPI & Python 3.11)"]
+    subgraph BackendAPI["Backend Infrastructure (FastAPI & Python 3.11)"]
         REST["REST API & WebSockets<br/>(Auth, Quotes, Sessions, Events)"]
         RiskEngine["Deterministic Risk Engine<br/>(Slippage, Limits, Double Confirmation)"]
         PortAudit["Portfolio Health & Audit Engine<br/>(Concentration & Risk Scoring 0-100)"]
     end
 
-    subgraph DataLedger["💾 Data & Execution Layer"]
+    subgraph DataLedger["Data & Execution Layer"]
         MarketFeed["Live Market Ingestion<br/>(NSE, BSE, Yahoo Finance)"]
         Postgres["Double-Entry Paper Ledger<br/>(SQLite / PostgreSQL Wallets)"]
         Firebase["Firebase Auth & Cloud Messaging<br/>(User Management & Alerts)"]
